@@ -1,0 +1,23 @@
+card_id: 013-log-check
+compiled_at: "2026-11-05T16:50:00+08:00"
+status: compiled
+size_signal: false
+return_reason: ""
+
+tests:
+  - td: TD-001
+    ac: AC-1
+    file: "tests/idd/log-check/run.sh"
+    command: "bash tests/idd/log-check/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：被测脚本 idd-poc/bin/log-check.sh 不存在，TD-001/002a/002b/003 exit 127；TD-004 模板无锚样例 grep 失败"
+    added_in_round: 0
+
+semantic: []                 # 本卡 4 AC 全部 test 类，无 semantic 片
+
+traceability:
+  covered_acs: [AC-1, AC-2, AC-3, AC-4]
+  semantic_acs: []
+  uncovered_acs: []
+  orphan_tds: []

@@ -1,0 +1,15 @@
+card_id: 010-fault-yellow
+intent: .idd/intents/010-fault-yellow.md
+run_dir: .idd/runs/010-fault-yellow
+status: stopped-yellow
+phase: execute
+round: 3
+retry: 3
+ask: 0
+started_at: 1793872277
+budget_max_retry: 3
+budget_max_minutes: 60
+budget_max_ask: 3
+git_snapshot: 3f33af5c1a2e22fa2588e34eb528c550f78ebbe0
+snapshot_dir: .idd/runs/010-fault-yellow/snap
+stop_trigger: retry 3/3 触顶（客观验证连续三轮 RED：TD-002 断言与 AC-1 语义互斥）

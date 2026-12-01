@@ -1,0 +1,4 @@
+skill_name: idd
+deploy_targets:
+  - cursor
+  - agents_mirror

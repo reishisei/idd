@@ -1,0 +1,30 @@
+round: 1
+review_verdict: green
+reviewer_note: "四条 AC 与测试断言语义逐一等价且全部实证通过，追溯链闭合无断裂，白名单零越界。"
+traceability:
+  status: closed
+  uncovered_acs: []
+  orphan_tests: []
+per_ac:
+  - ac: AC-1
+    method: test
+    verdict: pass
+    basis: "TD-001..TD-006（六个既有套件 run.sh，eval-set 明确映射 AC-1）在 verify-result.yaml 中六条命令 exit_code 均 0、status=pass，与 AC 断言「六条命令 exit=0」逐字对应；套件 exit 0 聚合了各自内部 FAIL 计数（反例「自报 FAIL 行数非 0」被覆盖）；白名单判定 pass（变更仅四脚本，tests/idd/root-override/run.sh 为点火前已存在的 untracked 豁免项）。测试通过=标准达成：AC-1 的验收方式即这六条命令全绿，语义等价成立（「未显式指定执行根时零变化」以默认根路径回归度量，本卡 run 自身经 verify-objective.sh 默认根路径在引擎仓正确产出 verify-result.yaml 亦为佐证）。"
+    gap: ""
+  - ac: AC-2
+    method: test
+    verdict: pass
+    basis: "TD-007（root-override 套件 S1-S3，套件 exit 0 即 16 断言全过）与 AC-2 ①②③ 一一对应：S1 断言 exit=0 + STATUS: EXISTS + .idd/intents/023-fx.md——EXISTS 分支仅在意图卡解析锚定 R 时成立（引擎仓无 023-fx.md，反例 DRAFT 被排除）；S2 断言状态文件存在于 R/.idd/runs/023-fx/loop-state.yaml 且 git_snapshot==R 的 HEAD（实现核对：loop-state.sh 显式根生效时 cd R，RUN_DIR 缺省为 RUNS/card_id、快照取 cd 后的 git rev-parse HEAD）；S3 断言 exit=0 且 R/tests/probe-out.txt 整串内容==R（probe.sh 记录 pwd，实证测试命令 cwd 锚定 R，基线校验与变更集收集的 git 命令同在 R 下运行）。断言内容与标准陈述语义等价，非仅绿灯。"
+    gap: ""
+  - ac: AC-3
+    method: test
+    verdict: pass
+    basis: "TD-008（S4-S5）：S4 无 env + --root R → exit 0 且 probe-out==R（对应 AC-3 ①）；S5 以 IDD_PROJECT_ROOT=<R>/../no-such-root（与 AC 原文同式的不存在路径）+ --root R → exit 0 且 probe-out==R（对应 AC-3 ② 坏 env 被短路）。三反例均被断言排除：--root 不被认（回退坏 env 会 exit 2，与断言 exit=0 矛盾）、env 先校验致误拒（同前）、--root 生效但 cwd 未锚定（probe 内容≠R）。实现核对：verify-objective.sh 根解析为 param 优先的 if/elif 分支，param 给出即不校验 env；--root 已登记进 usage（R4）。语义等价成立。"
+    gap: ""
+  - ac: AC-4
+    method: test
+    verdict: pass
+    basis: "TD-009（S6-S10）：S6-S9 按标准原文四个入口（idd.sh --new t-x / idd-next.sh t-x / loop-state.sh show --run-dir <tmp>/any / verify-objective.sh --intent .idd/intents/001-card-lint.md）各自断言 exit=2 且 stderr 含 no-such-root 路径原文（BAD=<临时目录>/no-such-root）；S10 断言空串 env 调 idd.sh --new t-x2 → exit 0 且 STATUS: DRAFT。反例覆盖：无效根回退 git 顶层（会 exit 0/1 而非 2）、错误行不含路径原文、空串误拒（S10 exit=0 排除）。实现核对：四脚本显式根无效均 exit 2 且错误消息为「执行根不是有效目录: <路径原文>」，同时含路径原文与「执行根」字样（AC-4 陈述仅要求路径原文，「执行根」字样属 §2 约束且实现满足，不构成缺口）。语义等价成立。"
+    gap: ""
+retryable: false
+feedback: []

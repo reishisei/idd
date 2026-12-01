@@ -1,0 +1,6 @@
+.DS_Store
+.local/
+.trae/
+__pycache__/
+doc-fetch-resources/
+.idd/runs/*/snap/

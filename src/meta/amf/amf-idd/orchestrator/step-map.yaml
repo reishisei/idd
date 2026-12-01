@@ -1,0 +1,178 @@
+# IDD 步骤机（T21）· 机读步骤表
+# 消费方：scripts/idd-next.sh（只读；不写任何状态）
+# 单一状态源：.idd/runs/<card_id>/loop-state.yaml（轮次/计数/阶段/状态只信它）
+# 协议正文：orchestrator/reference/protocol.md
+#
+# 字段约定（全部单行标量，便于 awk 解析；多值用逗号分隔）：
+#   id        步骤号（P0.0-P0.6 入口 / R.1-R.6 循环 / E1-E3 出口）
+#   name      步骤名（输出给人看）
+#   segment   entry | loop | exit
+#   requires  进入本步前必须存在的产物（逗号分隔；run 目录内相对名，或 .idd/ 前缀的仓库路径）
+#   produces  本步完成后应出现的产物（判断"做到哪"的依据；none = 无文件产物）
+#   gate      script | human | none（script = 有可执行门禁；human = 必须人按键/人裁定）
+#   gate_cmd  门禁命令模板（占位符：<intent> <run_dir> <card> <std> <skill>；<skill> = 包目录相对项目根路径）
+#   exit_ok   门禁通过退出码（缺省 0）
+#   next      默认下一步（分支判定见 idd-next.sh 与 protocol.md §2 R.6）
+version: 1
+std_version: 0.1.0
+
+steps:
+  - id: P0.0
+    name: 起草（独立 drafter）
+    segment: entry
+    requires: none
+    produces: intent
+    gate: none
+    gate_cmd:
+    exit_ok: 0
+    next: P0.1
+
+  - id: P0.1
+    name: 分流检查（mode / 防串道 / depends_on）
+    segment: entry
+    requires: intent
+    produces: none
+    gate: script
+    gate_cmd: bash <skill>/scripts/mode-guard.sh <intent>
+    exit_ok: 0
+    next: P0.2
+
+  - id: P0.2
+    name: 结构化检查（标准层机检）
+    segment: entry
+    requires: intent
+    produces: none
+    gate: script
+    gate_cmd: bash <skill>/scripts/card-lint.sh --std <std> <intent>
+    exit_ok: 0
+    next: P0.3
+
+  - id: P0.3
+    name: 体量检测（四信号）
+    segment: entry
+    requires: intent
+    produces: none
+    gate: script
+    gate_cmd: bash <skill>/scripts/volume-check.sh <intent>
+    exit_ok: 0
+    next: P0.4
+
+  - id: P0.4
+    name: 评估集编译（T6）
+    segment: entry
+    requires: intent
+    produces: eval-set.yaml
+    gate: none
+    gate_cmd:
+    exit_ok: 0
+    next: P0.5
+
+  - id: P0.5
+    name: 点火门禁（split_review 收口）
+    segment: entry
+    requires: eval-set.yaml
+    produces: none
+    gate: human
+    gate_cmd:
+    exit_ok: 0
+    next: P0.6
+
+  - id: P0.6
+    name: 点火执行（T5 init）
+    segment: entry
+    requires: eval-set.yaml
+    produces: loop-state.yaml
+    gate: script
+    gate_cmd: bash <skill>/scripts/loop-state.sh init --intent <intent> --run-dir <run_dir>
+    exit_ok: 0
+    next: R.1
+
+  - id: R.1
+    name: 轮次推进 + 本轮拆解
+    segment: loop
+    requires: loop-state.yaml,eval-set.yaml,decision-log.md
+    produces: loop-state.yaml
+    gate: script
+    gate_cmd: bash <skill>/scripts/loop-state.sh advance --run-dir <run_dir> --phase execute
+    exit_ok: 0
+    next: R.2
+
+  - id: R.2
+    name: 执行（白名单内直改）
+    segment: loop
+    requires: loop-state.yaml
+    produces: none
+    gate: none
+    gate_cmd:
+    exit_ok: 0
+    next: R.3
+
+  - id: R.3
+    name: 客观验证（T3 一票否决）
+    segment: loop
+    requires: loop-state.yaml
+    produces: verify-result.yaml
+    gate: script
+    gate_cmd: bash <skill>/scripts/verify-objective.sh --intent <intent> --loop-state <run_dir>/loop-state.yaml
+    exit_ok: 0
+    next: R.4
+
+  - id: R.4
+    name: 语义评审（T4 独立评审）
+    segment: loop
+    requires: verify-result.yaml
+    produces: review-verdict.yaml
+    gate: none
+    gate_cmd:
+    exit_ok: 0
+    next: R.5
+
+  - id: R.5
+    name: 预算检查（T5）
+    segment: loop
+    requires: loop-state.yaml
+    produces: none
+    gate: script
+    gate_cmd: bash <skill>/scripts/loop-state.sh check --run-dir <run_dir>
+    exit_ok: 0
+    next: R.6
+
+  - id: R.6
+    name: 三态判定（J1-J7）
+    segment: loop
+    requires: verify-result.yaml,review-verdict.yaml
+    produces: none
+    gate: none
+    gate_cmd:
+    exit_ok: 0
+    next: E1
+
+  - id: E1
+    name: 绿灯（交付包）
+    segment: exit
+    requires: loop-state.yaml,eval-set.yaml,verify-result.yaml,review-verdict.yaml,decision-log.md
+    produces: none
+    gate: script
+    gate_cmd: bash <skill>/scripts/loop-state.sh finish --run-dir <run_dir>
+    exit_ok: 0
+    next: none
+
+  - id: E2
+    name: 黄灯（停车报告）
+    segment: exit
+    requires: stop-report.md
+    produces: stop-report.md
+    gate: script
+    gate_cmd: bash <skill>/scripts/loop-state.sh stop --run-dir <run_dir> --type yellow --trigger "<触顶项或止损原因>"
+    exit_ok: 0
+    next: none
+
+  - id: E3
+    name: 虚线（反问停车-重入）
+    segment: exit
+    requires: stop-report.md
+    produces: stop-report.md
+    gate: script
+    gate_cmd: bash <skill>/scripts/loop-state.sh ask --run-dir <run_dir> && bash <skill>/scripts/loop-state.sh stop --run-dir <run_dir> --type dashed --trigger "missing-info: <一句话>"
+    exit_ok: 0
+    next: none

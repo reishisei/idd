@@ -1,0 +1,28 @@
+# Round 1 独立评审结果（spawn：Explore 只读子代理，输入只有意图卡+基线 diff+verify-result，未给决策日志）
+review_verdict: green
+reviewer_note: 四条 test 类 AC 经 run.sh 五场景（t1/t2a/t2b/t3/t4，均带 maps: AC-n 双向注释）全覆盖且实测语义等价，独立 fixture 复测（含 /bin/bash 3.2.57）确认合规零输出、违规中文定位含 Round 号、多错误统一收集后 exit 1、用法错误 exit 2，白名单判定与测试命令均 pass。
+traceability:
+  status: closed
+  uncovered_acs: []
+  orphan_tests: []
+per_ac:
+  - ac: AC-1
+    method: test
+    verdict: pass
+    basis: "TD-001（run.sh t1，# maps: AC-1）：fixture 覆盖差0（Round 1→1 续块）/差1（0→1、1→2）/max=state 边界（max=2=state round=2）与 continue|green 两枚举值，断言 exit 0 且 stdout 与 stderr 均空，实跑 PASS；评审独立构造第二组合规 fixture（mktemp，Round 1→2）复测 rc=0、双流全空，/bin/bash 3.2.57 下同——测试断言与『合规日志→ exit 0 零输出』语义等价"
+    gap: ""
+  - ac: AC-2
+    method: test
+    verdict: pass
+    basis: "TD-002a/002b（# maps: AC-2）：t2a 复刻 AC 原例（日志 Round 5 > state round 3），实跑 exit 1 且 stderr 输出『Round 5：锚 round 超出 loop-state round（state=3）』；t2b 触发跳号分支，评审复现其 fixture 实测 stderr 含『Round 4：锚 round 跳号（前值 0，差 4，仅允许 0=续块 或 1=递进）』且 exit 1（注：t2b 实际构造序列为 0,4,4,2，非其注释所述 1,2,4，并附带一条降序错误——但差>1 跳号检出语义确实触发、违规 Round 号确实指明，断言与 AC 同向）——AC 的两个『或』分支均以 exit 1 + stderr 指明违规 Round 号达成，语义等价"
+    gap: ""
+  - ac: AC-3
+    method: test
+    verdict: pass
+    basis: "TD-003（# maps: AC-3）：fixture 含缺锚块（Round 1）/缺依据字段（Round 2）/outcome 非法枚举 wip（Round 3）三情形，实跑 exit 1 且 stderr 中文含 Round 1/2/3 定位及『锚』『依据』字样；评审独立补测四字段对称性：分别删时间/决定/依据/结果均输出『Round N：缺字段 **X**』中文定位 exit 1，且多错误（共 6 条）收集后统一逐条输出——与『缺件可检出 → exit 1，stderr 中文指明缺什么（含 Round 号定位）』语义等价"
+    gap: ""
+  - ac: AC-4
+    method: test
+    verdict: pass
+    basis: "TD-004（# maps: AC-4）：模板骨架第 25-27 行 Round 块标题行下一行为锚样例行 `<!-- round:1 outcome:continue -->`，紧随注释行落定机读锚约定（『形如 round:N outcome:O』+ round 序列/差值/max 规则 + 完整 outcome 枚举），第 31 行『结果』字段含枚举含义说明；t4 三个 grep 模式实跑命中——与『模板含锚样例行与 outcome 枚举说明』语义等价"
+    gap: ""

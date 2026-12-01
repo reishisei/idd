@@ -1,0 +1,73 @@
+card_id: "023-root-override"
+verdict: green
+timestamp: "2026-11-13T15:38:44+0800"
+baseline: "472a51c4b1ea0c47e119597952b335e069b8c5bf"
+run_dir: ".idd/runs/023-root-override"
+whitelist_check:
+  status: pass
+  changed_files:
+    - "src/meta/amf/amf-idd/scripts/idd-next.sh"
+    - "src/meta/amf/amf-idd/scripts/idd.sh"
+    - "src/meta/amf/amf-idd/scripts/loop-state.sh"
+    - "src/meta/amf/amf-idd/scripts/verify-objective.sh"
+  violations:
+    []
+  excluded_files:
+    - ".idd/runs/023-root-override/decision-log.md"
+    - ".idd/runs/023-root-override/eval-set.yaml"
+    - ".idd/runs/023-root-override/loop-state.yaml"
+  preexisting_exempt:
+    - ".gitignore"
+    - "idd-poc/tasks.md"
+    - "idd-vision/decisions.md"
+    - ".idd/intents/023-root-override.md"
+    - ".trae/skills/idd-backlog/SKILL.md"
+    - "bin/__pycache__/backlog.cpython-311.pyc"
+    - "bin/backlog.py"
+    - "doc-fetch-resources/QTzAdtOaioaJDjxe6XPctnJFnVb/html5_1.html"
+    - "idd-poc/tasks-r3.md"
+    - "idd-vision/backlog.md"
+    - "tests/idd/root-override/run.sh"
+tests:
+  - cmd: "bash tests/idd/card-lint/run.sh"
+    exit_code: 0
+    seconds: 3
+    status: pass
+    rule: "test-runner"
+    denied: false
+  - cmd: "bash tests/idd/idd-entry/run.sh"
+    exit_code: 0
+    seconds: 2
+    status: pass
+    rule: "test-runner"
+    denied: false
+  - cmd: "bash tests/idd/log-check/run.sh"
+    exit_code: 0
+    seconds: 0
+    status: pass
+    rule: "test-runner"
+    denied: false
+  - cmd: "bash tests/idd/cmd-guard/run.sh"
+    exit_code: 0
+    seconds: 2
+    status: pass
+    rule: "test-runner"
+    denied: false
+  - cmd: "bash tests/idd/mode-guard/run.sh"
+    exit_code: 0
+    seconds: 0
+    status: pass
+    rule: "test-runner"
+    denied: false
+  - cmd: "bash tests/idd/volume-check/run.sh"
+    exit_code: 0
+    seconds: 1
+    status: pass
+    rule: "test-runner"
+    denied: false
+  - cmd: "bash tests/idd/root-override/run.sh"
+    exit_code: 0
+    seconds: 0
+    status: pass
+    rule: "test-runner"
+    denied: false

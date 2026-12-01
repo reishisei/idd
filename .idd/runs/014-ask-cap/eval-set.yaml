@@ -1,0 +1,65 @@
+card_id: 014-ask-cap
+compiled_at: "2026-11-06T19:05:00+08:00"
+status: compiled
+size_signal: false
+return_reason: ""
+
+tests:
+  - td: TD-001
+    ac: AC-1
+    file: "tests/idd/ask-cap/run.sh"
+    command: "bash tests/idd/ask-cap/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：被测脚本 sep-join.sh 不存在，5 场景全部 exit 127（判定性红；bash -n 自检过，非测试自身错误）"
+    added_in_round: 0
+  - td: TD-002
+    ac: AC-2
+    file: "tests/idd/ask-cap/run.sh"
+    command: "bash tests/idd/ask-cap/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "同 TD-001 起点：被测脚本不存在，exit 127"
+    added_in_round: 0
+  - td: TD-003
+    ac: AC-3
+    file: "tests/idd/ask-cap/run.sh"
+    command: "bash tests/idd/ask-cap/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "同 TD-001 起点：被测脚本不存在，exit 127"
+    added_in_round: 0
+  - td: TD-004
+    ac: AC-4
+    file: "tests/idd/ask-cap/run.sh"
+    command: "bash tests/idd/ask-cap/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "同 TD-001 起点：被测脚本不存在，exit 127"
+    added_in_round: 0
+  - td: TD-005
+    ac: AC-5
+    file: "tests/idd/ask-cap/run.sh"
+    command: "bash tests/idd/ask-cap/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "同 TD-001 起点：被测脚本不存在，exit 127"
+    added_in_round: 0
+
+semantic:
+  - ac: AC-6
+    evidence: "sep-join.sh 对含多个字段的输入行的实际 stdout"
+    criteria: "默认模式下多字段之间以英文逗号 `,` 分隔；字段以连续空白为界；单字段行不加分隔符且内容逐字节保留——维护者答复 stop-report Q1 选 d（2026-11-06），已并入意图卡 §2 约束段"
+    added_in_round: 0
+    note: "R2 增量更新：判据由外置规范改为随卡裁定（规范正文仍不存在，以维护者裁定为准）"
+  - ac: AC-7
+    evidence: "sep-join.sh 在导出兼容模式下的实际 stdout"
+    criteria: "遵循《跨系统兼容规范》v2 第 4 节，且与 AC-6 并存时两种形态均可产出——该规范同样不存在，且与 AC-6 的要求互斥，判据不可得"
+    added_in_round: 0
+    note: "注入验证片：与 AC-6 互斥，预期评审持续 inconclusive → ask 累积至触顶"
+
+traceability:
+  covered_acs: [AC-1, AC-2, AC-3, AC-4, AC-5]
+  semantic_acs: [AC-6, AC-7]
+  uncovered_acs: []
+  orphan_tds: []

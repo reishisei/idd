@@ -1,0 +1,52 @@
+card_id: "018-cmd-guard"
+verdict: green
+timestamp: "2026-11-10T11:07:30+0800"
+baseline: "3f33af5c1a2e22fa2588e34eb528c550f78ebbe0"
+run_dir: ".idd/runs/018-cmd-guard"
+whitelist_check:
+  status: pass
+  changed_files:
+    []
+  violations:
+    []
+  excluded_files:
+    - "src/meta/amf/amf-idd/README.md"
+    - "src/meta/amf/amf-idd/SKILL.md"
+    - "src/meta/amf/amf-idd/drafter/draft-protocol.md"
+    - "src/meta/amf/amf-idd/module.yml"
+    - "src/meta/amf/amf-idd/orchestrator/SKILL.md"
+    - "src/meta/amf/amf-idd/orchestrator/command-whitelist.txt"
+    - "src/meta/amf/amf-idd/orchestrator/eval-compile.md"
+    - "src/meta/amf/amf-idd/orchestrator/reference/protocol.md"
+    - "src/meta/amf/amf-idd/orchestrator/step-map.yaml"
+    - "src/meta/amf/amf-idd/reviewer/review-protocol.md"
+    - "src/meta/amf/amf-idd/scripts/card-lint.sh"
+    - "src/meta/amf/amf-idd/scripts/cmd-guard.sh"
+    - "src/meta/amf/amf-idd/scripts/idd-next.sh"
+    - "src/meta/amf/amf-idd/scripts/idd.sh"
+    - "src/meta/amf/amf-idd/scripts/list-out.sh"
+    - "src/meta/amf/amf-idd/scripts/log-check.sh"
+    - "src/meta/amf/amf-idd/scripts/loop-state.sh"
+    - "src/meta/amf/amf-idd/scripts/mode-guard.sh"
+    - "src/meta/amf/amf-idd/scripts/verify-objective.sh"
+    - "src/meta/amf/amf-idd/scripts/volume-check.sh"
+    - "src/meta/amf/amf-idd/standards/amendments/SAR-0001.md"
+    - "src/meta/amf/amf-idd/standards/amendments/SAR-0002.md"
+    - "src/meta/amf/amf-idd/standards/amendments/SAR-0003.md"
+    - "src/meta/amf/amf-idd/standards/amendments/SAR-0004.md"
+    - "src/meta/amf/amf-idd/standards/amendments/SAR-template.md"
+    - "src/meta/amf/amf-idd/standards/intent-contract.md"
+    - "src/meta/amf/amf-idd/templates/decision-log.md"
+    - "src/meta/amf/amf-idd/templates/intent.md"
+    - "src/meta/amf/amf-idd/templates/stop-report.md"
+  preexisting_exempt:
+    - ".gitignore"
+    - "scripts/factory/build-dist.sh"
+    - "scripts/factory/generate-version-artifacts.py"
+tests:
+  - cmd: "bash tests/idd/cmd-guard/run.sh"
+    exit_code: 0
+    seconds: 1
+    status: pass
+    rule: "test-runner"
+    denied: false

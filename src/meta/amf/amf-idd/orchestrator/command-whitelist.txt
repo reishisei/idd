@@ -1,0 +1,22 @@
+# IDD 命令白名单策略（018-cmd-guard · 单一 SSOT）
+# 格式：<action> <rule_id> <prefix>    action=allow|deny；rule_id 唯一；prefix 为第三 token 起余下原文
+# 判定顺序：入参 → 元字符 → deny（自上而下）→ allow（自上而下取首条）→ default-deny
+# 注意：本文件只被 scripts/cmd-guard.sh 读取；增删规则须走意图卡，不得就地放宽。
+#       {skill} 占位符在运行时替换为 skill 相对项目根路径（纯字符串替换）。
+
+# —— allow：测试运行器 / gate 脚本 / 状态机脚本 ——
+allow test-runner bash tests/
+allow gate-bin bash {skill}/scripts/
+allow state-bin bash {skill}/scripts/
+
+# —— allow：只读检索 ——
+allow read-git git status
+allow read-git-diff git diff
+allow read-git-log git log
+allow read-ls ls
+allow read-cat cat
+allow read-grep grep
+
+# —— deny：显式禁令（先于 allow 判定，命中即停）——
+deny deny-git-write git push
+deny deny-install npm install

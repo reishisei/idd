@@ -1,0 +1,15 @@
+card_id: 013-log-check
+intent: .idd/intents/013-log-check.md
+run_dir: .idd/runs/013-log-check
+status: finished-green
+phase: start
+round: 1
+retry: 0
+ask: 0
+started_at: 1793874468
+budget_max_retry: 3
+budget_max_minutes: 60
+budget_max_ask: 3
+git_snapshot: 3f33af5c1a2e22fa2588e34eb528c550f78ebbe0
+snapshot_dir: .idd/runs/013-log-check/snap
+stop_trigger: 

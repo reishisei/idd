@@ -1,0 +1,58 @@
+card_id: 001-card-lint
+compiled_at: "2026-11-05T17:30:00+08:00"
+status: compiled          # compiled | returned
+size_signal: false        # AC 6 条 ≤ 7（D7 体量信号未触发）
+return_reason: ""
+
+tests:                    # 客观片（TD-001~005，跑红已验证）
+  - td: TD-001
+    ac: AC-1
+    file: "tests/idd/card-lint/run.sh"       # 场景 L1
+    command: "bash tests/idd/card-lint/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：被测脚本 idd-poc/bin/card-lint.sh 不存在 exit 127（12 场景全红，无测试自身错误）"
+    added_in_round: 0
+  - td: TD-002
+    ac: AC-2
+    file: "tests/idd/card-lint/run.sh"       # 场景 L2a-L2e（缺字段各一）
+    command: "bash tests/idd/card-lint/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "同上，exit 127 判定性红"
+    added_in_round: 0
+  - td: TD-003
+    ac: AC-3
+    file: "tests/idd/card-lint/run.sh"       # 场景 L3（mode: sdd）
+    command: "bash tests/idd/card-lint/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "同上"
+    added_in_round: 0
+  - td: TD-004
+    ac: AC-4
+    file: "tests/idd/card-lint/run.sh"       # 场景 L4a-L4c（段缺失各一，awk 派生）
+    command: "bash tests/idd/card-lint/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "同上；注意 BSD sed 不支持范围块语法，段删除夹具用 awk 派生"
+    added_in_round: 0
+  - td: TD-005
+    ac: AC-5
+    file: "tests/idd/card-lint/run.sh"       # 场景 L5a-L5b（budget 值非法）
+    command: "bash tests/idd/card-lint/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "同上"
+    added_in_round: 0
+
+semantic:                 # 语义片（T4 评审输入）
+  - ac: AC-6
+    evidence: "对坏卡 fixture 实际运行 card-lint.sh 的 stderr 输出（缺字段/缺段/坏值三类各一）"
+    criteria: "每条错误为简体中文、可指认出问题的字段或段（含名字）、无栈类噪音"
+
+traceability:             # 步骤 5 闭合结果
+  covered_acs: [AC-1, AC-2, AC-3, AC-4, AC-5]
+  semantic_acs: [AC-6]
+  uncovered_acs: []
+  orphan_tds: []

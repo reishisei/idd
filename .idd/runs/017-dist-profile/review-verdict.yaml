@@ -1,0 +1,39 @@
+review_verdict: green
+reviewer_note: "6 条验收标准由 TD-001…TD-006 一一对应，独立重跑 run.sh 得 62 checks / 0 fails 且仓库 dist/ 未被污染，全部 AC 达成。"
+traceability:
+  status: closed
+  uncovered_acs: []
+  orphan_tests: []
+per_ac:
+  - ac: AC-1
+    method: test
+    verdict: pass
+    basis: "TD-001 覆盖三组断言：仓库根 + env -u DIST_ROOT 跑 --dry-run 断言 exit 0、stderr 0 行、stdout 3 行且逐行等于 default profile 绝对路径 / profile_id=default / dist_root=<仓库根>/dist/default；fixture dry-run 断言 profile_id=mini-cursor、dist_root=<仓库根>/dist/mini-cursor 且前后 exists 均不存在；--help 断言 exit 0、stderr 0 行且 stdout 含三字面（脚本 usage() 实文核对一致）"
+    gap: ""
+  - ac: AC-2
+    method: test
+    verdict: pass
+    basis: "TD-002 三类错误逐项断言 exit 2、stdout 0 行、stderr 1 行，并分别断言 stderr 含 factory-profile.corpus.yaml、--bogus、--profile-file；另断言 dist/corpus 不存在且 git status --porcelain dist/ 前后一致（dist/ 未被忽略，断言非空转）"
+    gap: ""
+  - ac: AC-3
+    method: test
+    verdict: pass
+    basis: "TD-003 以 DIST_ROOT=<mktemp 目录> 实跑 mini-cursor fixture，断言 exit 0、stdout 末行 'build-dist: 完成 → <mktemp 目录>'；.cursor/skills 经 LC_ALL=C sort 后精确等于 6 项（amf-help、speckit-specify + host/cursor 自带 4 个豁免 speckit-ext-*），并断言 speckit-plan、amf-gitlab、.claude/.trae/.agents 不存在、.specify/extensions/constitution-ext 存在"
+    gap: ""
+  - ac: AC-4
+    method: test
+    verdict: pass
+    basis: "TD-004 复用 TD-003 同一沙盒产物：config/factory-profile.*.yaml 计数恰 1（glob 无匹配即计数 0 → 失败，非空转）且文件名为 factory-profile.default.yaml；profile_id=mini-cursor、host_target=cursor 由 awk 取顶层值断言"
+    gap: ""
+  - ac: AC-5
+    method: test
+    verdict: pass
+    basis: "TD-005 对 bad-bundle / bad-skill 各用新建空 DIST_ROOT 实跑，断言 exit 1、stdout 0 行、stderr 1 行、stderr 含 no-such-bundle-xyz / no-such-skill-xyz 与 fixture 绝对路径，产物根 ls -A 条目为 0；源码中 bundles/skills 存在性校验位于 mkdir -p \"$DIST_ROOT\" 之前"
+    gap: ""
+  - ac: AC-6
+    method: test
+    verdict: pass
+    basis: "TD-006 复用 TD-003 产物：python3 -m json.tool 解析通过；.manifest.json 的 profile_id=mini-cursor；managed_files 为非空 list；CHANGELOG.md 字节数 > 0"
+    gap: ""
+retryable: false
+feedback: []

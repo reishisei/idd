@@ -1,0 +1,15 @@
+card_id: 018-cmd-guard
+intent: .idd/intents/018-cmd-guard.md
+run_dir: .idd/runs/018-cmd-guard
+status: finished-green
+phase: decompose
+round: 1
+retry: 0
+ask: 0
+started_at: 1794278450
+budget_max_retry: 3
+budget_max_minutes: 90
+budget_max_ask: 3
+git_snapshot: 3f33af5c1a2e22fa2588e34eb528c550f78ebbe0
+snapshot_dir: .idd/runs/018-cmd-guard/snap
+stop_trigger: 

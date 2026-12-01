@@ -1,0 +1,45 @@
+round: 1
+review_verdict: green
+reviewer_note: "7 条 AC 的断言在独立实跑中逐项成立、TD-001..TD-007 与 AC 双向闭合故判 green，但需人裁一处卡片内部冲突——为满足 AC-1 ⑤ 对尾斜杠前缀放行了 token 边界（cmd-guard.sh:123-130），与 R3 及 protocol §0.3 第 23 行『prefix 之后须为串尾或空白』字面不一致，若按 R3 字面则 10 条既有卡命令全落 default-deny。"
+traceability:
+  status: closed
+  uncovered_acs: []
+  orphan_tests: []
+per_ac:
+  - ac: AC-1
+    method: test
+    verdict: pass
+    basis: "独立实跑五组：① check 'bash tests/idd/cmd-guard/run.sh' exit=0、stdout 1 行 ALLOW rule=test-runner、stderr 0 行；② check 'bash idd-poc/bin/card-lint.sh --std 0.2.0 idd-poc/intents/018-cmd-guard.md' exit=0、stdout 恰 ALLOW rule=gate-bin；③ 'git status --porcelain' exit=0、ALLOW rule=read-git；④ check touch-marker 后 a.txt 不存在；⑤ 枚举 idd-poc/intents/*.md 得 10 张卡共 10 条 test_commands（均 bash tests/...），逐条 check 全部 exit=0 且 stdout 恰 ALLOW rule=test-runner。run.sh 的 TD-001 断言与 AC 陈述逐项对应。附注：cmd-guard.sh:123-130 对以 / 结尾的 prefix 直接 return 0（不校验 token 边界），这是 AC-1 ⑤ 可成立的前提，但偏离 R3 字面；该冲突属卡片约束与 AC 的互斥，AC 本身已被满足。"
+    gap: ""
+  - ac: AC-2
+    method: test
+    verdict: pass
+    basis: "独立实跑：check 'git push origin main' exit=1、stdout 0 行、stderr 1 行 '[cmd-guard] DENY rule=deny-git-write: git push origin main'；'npm install left-pad' exit=1、stdout 0 行、stderr 1 行含 deny-install；'node -e \"process.exit(0)\"' exit=1、stdout 0 行、stderr 1 行含 default-deny。TD-002 断言与之语义等价。"
+    gap: ""
+  - ac: AC-3
+    method: test
+    verdict: pass
+    basis: "独立实跑：check 'cat .../data.txt > $TMP/redir.txt' exit=1、stdout 0 行、stderr 1 行含 meta-char，redir.txt 未创建；run 'cat ... ; git push origin main' exit=126、stdout 0 行、stderr 1 行含 meta-char（前半段未执行）。元字符判定位于 deny/allow 之前。TD-003 断言与 AC 陈述一致。"
+    gap: ""
+  - ac: AC-4
+    method: test
+    verdict: pass
+    basis: "独立实跑：run echo-exit.sh exit=7、stdout 恰 1 行 HELLO-OK、stderr 0 行；run \"bash -c 'touch $TMP/b.txt'\" exit=126、stdout 0 行、stderr 1 行含 default-deny，b.txt 不存在；子进程退出码原样透传。TD-004 断言与 AC 等价。"
+    gap: ""
+  - ac: AC-5
+    method: test
+    verdict: pass
+    basis: "独立实跑三次共用 --log：文件恰 3 行且顺序为 read-git allow / deny-git-write deny / test-runner run exit=7，字段顺序 ts/mode/verdict/rule/exit/cmd 一致、追加不覆盖；--log 指向不存在目录时 run exit=2、stdout 0 行、stderr 1 行、目标命令未执行。TD-005 断言与此等价。"
+    gap: ""
+  - ac: AC-6
+    method: test
+    verdict: pass
+    basis: "用自建临时卡独立跑 verify-objective.sh --out 临时目录：exit=1；第一条 denied: false / rule: \"test-runner\" / exit_code: 0 / status: pass；第二条 denied: true / rule: \"default-deny\" / exit_code: 126 / status: fail；ran.txt 存在、blocked.txt 不存在；cmd-audit.log 恰 2 行。TD-006 断言逐项一致且非恒真。"
+    gap: ""
+  - ac: AC-7
+    method: test
+    verdict: pass
+    basis: "独立检索：protocol.md 中 '^### 0\\.3 · 命令白名单' 计数=1；标题段正文含 cmd-guard.sh、command-whitelist.txt、default-deny、exit 126 四处字面；全文 '无平台级拦截' 计数=0；§8 首项含 cmd-guard.sh；SKILL.md 与 protocol.md 均含 §0.3。TD-007 断言与 AC 五小项一一对应。"
+    gap: ""
+retryable: false
+feedback: []

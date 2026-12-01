@@ -1,0 +1,7 @@
+ts=2026-11-13T15:38:39+0800 mode=run verdict=allow rule=test-runner exit=0 cmd=bash tests/idd/card-lint/run.sh
+ts=2026-11-13T15:38:41+0800 mode=run verdict=allow rule=test-runner exit=0 cmd=bash tests/idd/idd-entry/run.sh
+ts=2026-11-13T15:38:41+0800 mode=run verdict=allow rule=test-runner exit=0 cmd=bash tests/idd/log-check/run.sh
+ts=2026-11-13T15:38:43+0800 mode=run verdict=allow rule=test-runner exit=0 cmd=bash tests/idd/cmd-guard/run.sh
+ts=2026-11-13T15:38:43+0800 mode=run verdict=allow rule=test-runner exit=0 cmd=bash tests/idd/mode-guard/run.sh
+ts=2026-11-13T15:38:44+0800 mode=run verdict=allow rule=test-runner exit=0 cmd=bash tests/idd/volume-check/run.sh
+ts=2026-11-13T15:38:44+0800 mode=run verdict=allow rule=test-runner exit=0 cmd=bash tests/idd/root-override/run.sh

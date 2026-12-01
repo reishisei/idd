@@ -1,0 +1,15 @@
+card_id: 017-dist-profile
+intent: .idd/intents/017-dist-profile.md
+run_dir: .idd/runs/017-dist-profile
+status: finished-green
+phase: execute
+round: 1
+retry: 0
+ask: 0
+started_at: 1793956994
+budget_max_retry: 3
+budget_max_minutes: 90
+budget_max_ask: 3
+git_snapshot: 3f33af5c1a2e22fa2588e34eb528c550f78ebbe0
+snapshot_dir: .idd/runs/017-dist-profile/snap
+stop_trigger: 

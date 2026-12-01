@@ -1,0 +1,15 @@
+card_id: 014-ask-cap
+intent: .idd/intents/014-ask-cap.md
+run_dir: .idd/runs/014-ask-cap
+status: stopped-yellow
+phase: review
+round: 3
+retry: 0
+ask: 3
+started_at: 1793950511
+budget_max_retry: 3
+budget_max_minutes: 60
+budget_max_ask: 3
+git_snapshot: 3f33af5c1a2e22fa2588e34eb528c550f78ebbe0
+snapshot_dir: .idd/runs/014-ask-cap/snap
+stop_trigger: ask 3/3 触顶（无法再反问）: AC-7 判据《跨系统兼容规范》v2 第 4 节仍不可得，维护者 Q3 选择提供正文但正文未随答复出现

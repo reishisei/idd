@@ -1,0 +1,22 @@
+card_id: 011-fault-return
+compiled_at: "2026-11-05T01:10:00+08:00"
+status: returned        # T6 §5 入口退回：未点火、未进循环、未耗预算/轮次
+size_signal: false
+return_reason: |
+  AC-3（"脚本运行性能表现良好，无明显卡顿"）两片都装不上：
+  - test 片装不上：无命令行判定阈值——"良好/卡顿"无法映射为 exit 0/非 0（多少毫秒算良好？无口径即无断言可写）；
+  - semantic 片装不上：evidence 可指认（计时输出）但 criteria 无判定口径——"表现良好"是主观描述，评审 agent 对照时无法回答"看到什么算达成"。
+  建议改写方向（任选其一）：
+  a) 删掉 AC-3（性能对小工具非关键，AC-1/2 已可判）；
+  b) 改写为可判定陈述，如"对 1MB 文件完成检查 < 1s"（test 片可落断言）或"单次执行计时 < 1s，证据=time 输出、口径=实测值 < 1s"（semantic 片可落 evidence+criteria）。
+  注意：AC-1/AC-2 已分类为 test（本表 tests 留空——退回后按 §5 不落测试文件，改卡后重新走完整入口再编译）。
+
+tests: []               # 退回：测试不落盘（改卡后重编译时再写）
+
+semantic: []
+
+traceability:
+  covered_acs: [AC-1, AC-2]   # 已分类可编（供退回报告参考，非 compiled 出口）
+  semantic_acs: []
+  uncovered_acs: [AC-3]       # 两片装不上 → §5 触发
+  orphan_tds: []

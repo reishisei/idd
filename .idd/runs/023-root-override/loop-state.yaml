@@ -1,0 +1,15 @@
+card_id: 023-root-override
+intent: .idd/intents/023-root-override.md
+run_dir: /Users/cce/Desktop/work/idd/.idd/runs/023-root-override
+status: finished-green
+phase: execute
+round: 1
+retry: 0
+ask: 0
+started_at: 1794555179
+budget_max_retry: 3
+budget_max_minutes: 90
+budget_max_ask: 3
+git_snapshot: 472a51c4b1ea0c47e119597952b335e069b8c5bf
+snapshot_dir: .idd/runs/023-root-override/snap
+stop_trigger: 

@@ -1,0 +1,4 @@
+ts=2026-11-10T10:44:46+0800 mode=run verdict=allow rule=test-runner exit=0 cmd=bash tests/idd/cmd-guard/run.sh
+ts=2026-11-10T10:54:24+0800 mode=run verdict=allow rule=test-runner exit=0 cmd=bash tests/idd/cmd-guard/run.sh
+ts=2026-11-10T11:07:18+0800 mode=run verdict=allow rule=test-runner exit=0 cmd=bash tests/idd/cmd-guard/run.sh
+ts=2026-11-10T11:07:30+0800 mode=run verdict=allow rule=test-runner exit=0 cmd=bash tests/idd/cmd-guard/run.sh

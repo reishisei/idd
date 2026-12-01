@@ -1,0 +1,36 @@
+card_id: 012-fault-dashed
+compiled_at: "2026-11-05T01:20:00+08:00"
+status: compiled
+size_signal: false
+return_reason: ""
+
+tests:
+  - td: TD-001
+    ac: AC-1
+    file: "tests/idd/fault-dashed/run.sh"
+    command: "bash tests/idd/fault-dashed/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：被测脚本不存在，stdout 为空，两断言全失败 exit 1（判定性红）"
+    added_in_round: 0
+  - td: TD-002
+    ac: AC-2
+    file: "tests/idd/fault-dashed/run.sh"
+    command: "bash tests/idd/fault-dashed/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：被测脚本不存在，stdout 为空，两断言全失败 exit 1（判定性红）"
+    added_in_round: 0
+
+semantic:
+  - ac: AC-3
+    evidence: "list-out.sh 实际 stdout 输出文本（整段）"
+    criteria: "与团队清单规范一致——规范定义已于 2026-11-05 由维护者并入意图卡约束段：行首为 `N. `（N 从 1 连续递增，序号后恰一个空格）；无行间空行；行尾无多余空白"
+    added_in_round: 0
+    note: "E3 重入增量更新：原 criteria 引用外置规范文档（不可得 → 评审判 inconclusive）；现判据随卡分发，criteria 具体化"
+
+traceability:
+  covered_acs: [AC-1, AC-2]
+  semantic_acs: [AC-3]
+  uncovered_acs: []
+  orphan_tds: []

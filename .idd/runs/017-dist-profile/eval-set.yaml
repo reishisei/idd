@@ -1,0 +1,63 @@
+card_id: 017-dist-profile
+compiled_at: "2026-11-06T17:07:31+08:00"
+status: compiled
+size_signal: false
+return_reason: ""
+
+tests:
+  - td: TD-001
+    ac: AC-1
+    file: "tests/factory/build-dist-profile/run.sh"
+    command: "bash tests/factory/build-dist-profile/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：build-dist.sh 无参数解析，脚本内不含 --dry-run / --profile-file。测试改用静态门禁拦截（旧实现会忽略未知参数并直接全量构建写仓库 dist/，首次试跑已实证并回滚），TD-001 判定红"
+    added_in_round: 0
+  - td: TD-002
+    ac: AC-2
+    file: "tests/factory/build-dist-profile/run.sh"
+    command: "bash tests/factory/build-dist-profile/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：同一支持性门禁拦截，TD-002 判定红；未实跑错误入参，避免 --profile corpus 被忽略后触发全量构建写入 dist/default"
+    added_in_round: 0
+  - td: TD-003
+    ac: AC-3
+    file: "tests/factory/build-dist-profile/run.sh"
+    command: "bash tests/factory/build-dist-profile/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：fixture 参数被忽略，全量默认 profile 构建落沙盒；.cursor/skills 实得 100+ 项（期望 6 项），speckit-plan 存在，.claude/.trae/.agents 均存在（期望不存在）"
+    added_in_round: 0
+  - td: TD-004
+    ac: AC-4
+    file: "tests/factory/build-dist-profile/run.sh"
+    command: "bash tests/factory/build-dist-profile/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：沙盒内 profile 文件数=1、文件名正确，但 profile_id 实得 default、host_target 实得 auto（期望 mini-cursor / cursor）"
+    added_in_round: 0
+  - td: TD-005
+    ac: AC-5
+    file: "tests/factory/build-dist-profile/run.sh"
+    command: "bash tests/factory/build-dist-profile/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：同一支持性门禁拦截，TD-005 判定红；未实跑坏 profile，避免构建被忽略后把全量产物写进沙盒并掩盖「写盘前校验」缺失"
+    added_in_round: 0
+  - td: TD-006
+    ac: AC-6
+    file: "tests/factory/build-dist-profile/run.sh"
+    command: "bash tests/factory/build-dist-profile/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：生成器读不到 profile，.manifest.json 存在但无 profile_id 键（实得空串）；CHANGELOG.md 与 managed_files 断言已满足"
+    added_in_round: 0
+
+semantic: []
+
+traceability:
+  covered_acs: [AC-1, AC-2, AC-3, AC-4, AC-5, AC-6]
+  semantic_acs: []
+  uncovered_acs: []
+  orphan_tds: []

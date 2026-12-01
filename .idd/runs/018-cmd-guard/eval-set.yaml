@@ -1,0 +1,71 @@
+card_id: 018-cmd-guard
+compiled_at: "2026-11-10T10:39:12+0800"
+status: compiled
+size_signal: false
+return_reason: ""
+
+tests:
+  - td: TD-001
+    ac: AC-1
+    file: "tests/idd/cmd-guard/run.sh"
+    command: "bash tests/idd/cmd-guard/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：idd-poc/bin/cmd-guard.sh 不存在 → 五组 check 全 exit 127；⑤枚举 10 条既有卡命令亦全 127"
+    added_in_round: 0
+  - td: TD-002
+    ac: AC-2
+    file: "tests/idd/cmd-guard/run.sh"
+    command: "bash tests/idd/cmd-guard/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：guard 不存在 → 三类拒绝均 exit 127，无 stderr 契约行"
+    added_in_round: 0
+  - td: TD-003
+    ac: AC-3
+    file: "tests/idd/cmd-guard/run.sh"
+    command: "bash tests/idd/cmd-guard/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：guard 不存在 → check/run 均 exit 127，meta-char 断言不成立"
+    added_in_round: 0
+  - td: TD-004
+    ac: AC-4
+    file: "tests/idd/cmd-guard/run.sh"
+    command: "bash tests/idd/cmd-guard/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：run 不存在 → 期望 exit 7 实得 127，stdout 空"
+    added_in_round: 0
+  - td: TD-005
+    ac: AC-5
+    file: "tests/idd/cmd-guard/run.sh"
+    command: "bash tests/idd/cmd-guard/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：--log 未生成 audit.log（guard 不存在），行数与字段断言不成立"
+    added_in_round: 0
+  - td: TD-006
+    ac: AC-6
+    file: "tests/idd/cmd-guard/run.sh"
+    command: "bash tests/idd/cmd-guard/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：verifier 仍走 bash -c 直执行 → blocked.txt 被创建、无 denied/rule 字段、无 cmd-audit.log"
+    added_in_round: 0
+  - td: TD-007
+    ac: AC-7
+    file: "tests/idd/cmd-guard/run.sh"
+    command: "bash tests/idd/cmd-guard/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：protocol.md 无 §0.3 标题（计数 0）、§8 首项仍写「无平台级拦截」"
+    added_in_round: 0
+
+semantic: []
+
+traceability:
+  covered_acs: [AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7]
+  semantic_acs: []
+  uncovered_acs: []
+  orphan_tds: []

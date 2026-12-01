@@ -1,0 +1,41 @@
+# 独立评审记录（review-protocol.md 输出协议）· 末轮为准，随轮覆盖
+# 轮次：Round 1（Round 0 首跑客观 RED 后自修复测，评审于 Round 1 内容上执行）
+review_verdict: green
+reviewer_note: "六条 AC 全部达成且追溯闭合：12 场景全绿（实测复核 suite_rc=0），五类坏卡 stderr 实测均为中文、逐条指明字段/段名且无栈噪音；AC-3/AC-5 的测试 needle 略弱于标准陈述，经实际输出补证后仍成立。"
+traceability:
+  status: closed
+  uncovered_acs: []
+  orphan_tests: []
+per_ac:
+  - ac: AC-1
+    method: test
+    verdict: pass
+    basis: "TD-001/L1 断言 exit 0 且 stderr 无输出（check 对空 needle 校验 stderr 为空文件）；实测合法卡 rc=0、stdout 0 字节、stderr 0 字节，fixture 必填字段齐 + budget 3/60/3 合法 + 三段齐；'验收方式列可空'为允许性描述，经代码核对成立（校验器仅 grep 段标题，不解析正文表格列）。"
+    gap: ""
+  - ac: AC-2
+    method: test
+    verdict: pass
+    basis: "TD-002/L2a-L2e 恰好覆盖 AC 自定五 fixture 清单（缺 card_id/mode/split_review/write_whitelist/test_commands 各一），断言 exit 1 + stderr 含字段名与标准等价；实测缺 card_id 时 rc=1 且两条错误均含 card_id；全场景绿。"
+    gap: ""
+  - ac: AC-3
+    method: test
+    verdict: pass
+    basis: "TD-003/L3 派生 mode: sdd，断言 exit 1 + stderr 含 'IDD'；实测 rc=1，输出 'mode 字段取值非法: sdd（card-lint 仅校验 IDD 意图卡，mode 须为 idd；SDD 需求请走 speckit 流程，不经本卡）'，含非 IDD 承接提示。备注：测试 needle 'IDD' 宽于标准的承接提示要求（断言弱于标准形态），该点由实测输出补证。"
+    gap: ""
+  - ac: AC-4
+    method: test
+    verdict: pass
+    basis: "TD-004/L4a-L4c 以 awk/sed 派生缺目标/约束/验收标准各一，断言 exit 1 + stderr 含段名，与 '指明缺的段名' 等价；实测缺目标段输出 '缺正文段: # 目标（三段结构见 idd-poc/templates/intent.md）'，逐段指名。"
+    gap: ""
+  - ac: AC-5
+    method: test
+    verdict: pass
+    basis: "TD-005/L5a-L5b 派生 max_retry: 0 与 max_minutes: abc，断言 exit 1 + stderr 含字段名；实测输出 'budget.max_retry 取值非法: 0（须为正整数）'、'budget.max_minutes 取值非法: abc（须为正整数）'，字段与值均指明。备注：测试 needle 仅断言字段名未断言值（断言弱于标准形态），值一节由实测输出补证。"
+    gap: ""
+  - ac: AC-6
+    method: semantic
+    verdict: pass
+    basis: "对缺字段/坏 mode/缺段/坏值四类坏卡实测 stderr：每条均为简体中文且带 'card-lint: ' 前缀，指明出问题的字段或段（如 '缺必填字段: card_id'、'缺正文段: # 目标'、'budget.max_retry 取值非法: 0'），并附括号内指引；无裸 traceback/栈类噪音；合法卡 stderr 为空（无多余输出）。"
+    gap: ""
+retryable: false
+feedback: []

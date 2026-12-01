@@ -1,0 +1,89 @@
+card_id: 023-root-override
+compiled_at: "2026-11-12T18:47:51+0800"
+status: compiled          # 评估集编译完成，待 P0.5 人点火
+size_signal: false        # 4 条 AC ≤ 7，无体量信号（D7）
+return_reason: ""
+
+tests:
+  # —— TD-001..006 · AC-1 回归豁免（防倒退类：断言默认路径既有行为，起点本应绿）——
+  - td: TD-001
+    ac: AC-1
+    file: "tests/idd/card-lint/run.sh"
+    command: "bash tests/idd/card-lint/run.sh"
+    red_verified: false
+    red_exempt: "regression"
+    red_note: "回归豁免：断言卡结构检查既有行为（27 用例起点全绿 exit 0）；本卡不改 card-lint.sh，四脚本未指定执行根时须零变化"
+    added_in_round: 0
+  - td: TD-002
+    ac: AC-1
+    file: "tests/idd/idd-entry/run.sh"
+    command: "bash tests/idd/idd-entry/run.sh"
+    red_verified: false
+    red_exempt: "regression"
+    red_note: "回归豁免：断言 idd.sh 入口派发既有行为（15 用例起点全绿）；本卡须保其默认输出零变化"
+    added_in_round: 0
+  - td: TD-003
+    ac: AC-1
+    file: "tests/idd/log-check/run.sh"
+    command: "bash tests/idd/log-check/run.sh"
+    red_verified: false
+    red_exempt: "regression"
+    red_note: "回归豁免：断言日志簿记既有行为（6 用例起点全绿）"
+    added_in_round: 0
+  - td: TD-004
+    ac: AC-1
+    file: "tests/idd/cmd-guard/run.sh"
+    command: "bash tests/idd/cmd-guard/run.sh"
+    red_verified: false
+    red_exempt: "regression"
+    red_note: "回归豁免：断言命令守卫既有行为（7 用例起点全绿）；cmd-guard.sh 不在本卡四脚本范围"
+    added_in_round: 0
+  - td: TD-005
+    ac: AC-1
+    file: "tests/idd/mode-guard/run.sh"
+    command: "bash tests/idd/mode-guard/run.sh"
+    red_verified: false
+    red_exempt: "regression"
+    red_note: "回归豁免：断言 loop 状态推进既有行为（18 用例起点全绿）；本卡不改状态推进语义"
+    added_in_round: 0
+  - td: TD-006
+    ac: AC-1
+    file: "tests/idd/volume-check/run.sh"
+    command: "bash tests/idd/volume-check/run.sh"
+    red_verified: false
+    red_exempt: "regression"
+    red_note: "回归豁免：断言卡体量限既有行为（15 用例起点全绿）；volume-check.sh 不在本卡四脚本范围"
+    added_in_round: 0
+  # —— TD-007..009 · 本卡新能力（RED 已实证：bash tests/idd/root-override/run.sh 起点 exit 1，16 断言红）——
+  - td: TD-007
+    ac: AC-2
+    file: "tests/idd/root-override/run.sh"
+    command: "bash tests/idd/root-override/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：S1 STATUS: DRAFT（IDD_PROJECT_ROOT 被忽略，卡解析到引擎仓）；S2 状态文件落引擎仓 .idd/runs（套件 EXIT 清理残留）；S3 测试命令 cwd=引擎仓（tests/probe.sh 不存在 exit 127 → verify exit 1）"
+    added_in_round: 0
+  - td: TD-008
+    ac: AC-3
+    file: "tests/idd/root-override/run.sh"
+    command: "bash tests/idd/root-override/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：--root 未被认 → verify-objective.sh 参数解析 exit 2（S4/S5 断言 exit 0 均不成立）"
+    added_in_round: 0
+  - td: TD-009
+    ac: AC-4
+    file: "tests/idd/root-override/run.sh"
+    command: "bash tests/idd/root-override/run.sh"
+    red_verified: true
+    red_exempt: ""
+    red_note: "起点：S6 exit 0（DRAFT）、S7 exit 1（BLOCKED）、S8 exit 2 但报「状态文件不存在」不含路径原文、S9 exit 1——四入口均无无效根拒绝契约；S10 为回归子场景（空串=未提供，今日即 DRAFT exit 0，起点绿属预期）"
+    added_in_round: 0
+
+semantic: []               # 无语义片：4 条 AC 全部命令行可判
+
+traceability:
+  covered_acs: [AC-1, AC-2, AC-3, AC-4]
+  semantic_acs: []
+  uncovered_acs: []       # 恒空
+  orphan_tds: []          # 恒空
